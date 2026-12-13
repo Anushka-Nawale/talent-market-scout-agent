@@ -1,51 +1,73 @@
 # Talent Market Scout – System Architecture
 
-## 1. Project Overview
+## 1. Architecture Overview
 
-Talent Market Scout is an AI-powered job market research agent built using Python and LangGraph. It accepts a user's job role, location, experience level, and preferred work mode, retrieves real job postings through the Adzuna API, and generates a structured job market analysis.
+Talent Market Scout is an AI-powered job market research agent built using Python and LangGraph. It accepts job preferences such as role, location, experience level, and work mode, retrieves real job postings using the Adzuna API, and generates structured JSON and Markdown market reports.
 
-The system uses an LLM for request clarity detection and LangGraph for workflow orchestration and Human-in-the-Loop (HITL) interaction.
+The application uses Groq-powered LLM integration for request clarity detection, LangGraph for workflow orchestration, Pydantic for data validation, and Python for deterministic market analysis.
 
-## 2. Architecture and Components
+### Main Components
 
-The application follows a state-based workflow implemented using LangGraph.
+| Component | Responsibility |
+|---|---|
+| `main.py` | CLI input, clarification handling, graph execution, and report saving |
+| `graph.py` | LangGraph nodes, routing, HITL, retries, and report generation |
+| `state.py` | Typed shared workflow state |
+| `prompts.py` | LLM prompt for request clarity detection |
+| `tools.py` | Adzuna API integration, data normalization, and deduplication |
+| `schemas.py` | Pydantic models for structured validation |
+| `analysis.py` | Job demand, salary, employer, and skill analysis |
 
-**Main components:**
+## 2. Workflow
 
-- **main.py – User Interface:** Accepts user inputs through the command-line interface, handles clarification responses, invokes the graph, and saves the final reports.
-- **state.py – Shared State:** Defines the state structure used to pass user preferences, job postings, analysis results, and report data between graph nodes.
-- **graph.py – Workflow Orchestration:** Defines the LangGraph workflow, manages node execution, HITL interruptions, job-search retries, and report generation.
-- **prompts.py – Prompt Management:** Contains the prompt used by the LLM to identify unclear or incomplete user requests.
-- **tools.py – Job Search and Data Processing:** Connects to the Adzuna API, retrieves job postings, normalizes job data, and removes duplicates.
-- **schemas.py – Data Validation:** Defines Pydantic models to validate request clarity and structured market analysis.
-- **analysis.py – Market Analysis:** Performs Python-based analysis of job demand, salary information, employer demand, and in-demand skills.
+1. User provides job role, location, experience level, and work mode.
+2. The Groq LLM checks whether the request is clear and sufficiently specific.
+3. If clarification is required, the graph pauses for user input. Otherwise, it proceeds directly to job search.
+4. Job postings are retrieved from the Adzuna API.
+5. Results are normalized and duplicate postings are removed.
+6. If fewer than 10 postings are found, the search is broadened and retried, up to two times.
+7. Python analysis calculates job demand, salary insights, top employers, and in-demand skills.
+8. Pydantic validates the structured report, which is saved as JSON and Markdown.
 
-## 3. Workflow
+## 3. Human-in-the-Loop
 
-1. **User Input:** The user enters job role, location, experience level, and work mode.
-2. **Request Clarity Check:** The Groq-powered LLM checks whether the request contains sufficient information.
-3. **HITL Clarification:** If information is missing or ambiguous, LangGraph pauses execution using `interrupt()`. The user provides clarification, and execution resumes using `Command(resume=...)`.
-4. **Job Search:** The agent retrieves relevant job postings from the Adzuna API.
-5. **Data Processing:** Job information is normalized and duplicate postings are removed.
-6. **Retry Mechanism:** If fewer than 10 postings are found, the search is broadened and retried, with a maximum of two retries.
-7. **Market Analysis:** Python functions calculate job demand, salary insights, top employers, and skill trends.
-8. **Report Generation:** Pydantic validates the structured report, which is saved in JSON and Markdown formats.
+Human-in-the-Loop interaction is implemented using LangGraph's `interrupt()` and `Command(resume=...)` mechanisms.
 
-## 4. Technology Stack
+The LLM identifies missing or ambiguous information, such as an unspecified work mode or an unclear job role. The graph pauses and presents clarification questions to the user. After the user responds, the workflow resumes from the interrupted point rather than restarting the entire process.
 
-- **Language:** Python
-- **Workflow Orchestration:** LangGraph
-- **LLM Integration:** Groq API with an OpenAI-compatible model
-- **Job Data Source:** Adzuna API
-- **Validation:** Pydantic
-- **Environment Management:** Python-dotenv
-- **HTTP Requests:** Requests
-- **State Management:** LangGraph MemorySaver
+A LangGraph `MemorySaver` checkpointer maintains the workflow state during execution.
 
-## 5. Output and Limitations
+## 4. Failure Modes and Handling
 
-The application generates structured JSON and readable Markdown reports containing job demand, salary insights, employer information, skills, hiring outlook, and data limitations.
+- **Missing API credentials:** The application checks required environment variables and reports configuration errors.
+- **API authentication or rate-limit errors:** HTTP errors are handled and reported.
+- **Network failures and invalid API responses:** Request exceptions, timeouts, and invalid response structures are handled.
+- **Duplicate job postings:** Results are normalized and deduplicated before analysis.
+- **Insufficient job results:** The search is broadened and retried up to two times.
+- **Missing salary information:** Salary insights use employer-disclosed salaries only; predicted salaries are excluded.
+- **Limited job-market coverage:** Reports disclose limitations when few postings or insufficient salary data are available.
 
-The quality of the analysis depends on the job postings returned by Adzuna. Experience level and work mode are collected but are not currently applied as strict API filters. Salary insights use employer-disclosed salary information, excluding predicted salaries. MemorySaver maintains state in memory and does not persist across application restarts.
+## 5. Technology Stack
+
+- Python
+- LangGraph and LangChain
+- Groq LLM API (`openai/gpt-oss-120b`)
+- Adzuna Jobs API
+- Pydantic
+- Requests
+- Python-dotenv
+- LangGraph MemorySaver
+
+## 6. What's Next
+
+- Apply experience-level and work-mode filters more strictly.
+- Integrate additional job data sources for broader market coverage.
+- Add persistent storage for reports and conversation history.
+- Introduce a web dashboard for interactive market insights.
+- Improve LLM output validation and add fallback handling for malformed responses.
+
+## 7. Output
+
+The agent produces JSON and Markdown reports containing job demand, salary insights, employer demand, in-demand skills, hiring outlook, and data limitations.
 
 **Repository:** https://github.com/Anushka-Nawale/talent-market-scout-agent
