@@ -1,0 +1,114 @@
+{
+    "report_title": "software engineer Market Report - Texas, USA",
+    "analysis": {
+        "role": "software engineer",
+        "location": "Texas, USA",
+        "total_relevant_jobs": 48,
+        "demand_level": "High",
+        "salary_insights": {
+            "currency": "USD",
+            "minimum_salary": null,
+            "median_salary": null,
+            "maximum_salary": null,
+            "percentile_25": null,
+            "percentile_75": null,
+            "salary_disclosed_jobs": 0,
+            "salary_disclosure_percentage": 0.0
+        },
+        "top_employers": [
+            {
+                "company_name": "SpaceX",
+                "job_count": 7
+            },
+            {
+                "company_name": "DataAnnotation",
+                "job_count": 6
+            },
+            {
+                "company_name": "Levi, Ray & Shoup",
+                "job_count": 6
+            },
+            {
+                "company_name": "Housecall Pro",
+                "job_count": 5
+            },
+            {
+                "company_name": "IBM",
+                "job_count": 4
+            },
+            {
+                "company_name": "Judge Group, Inc.",
+                "job_count": 4
+            },
+            {
+                "company_name": "dbt Labs",
+                "job_count": 3
+            },
+            {
+                "company_name": "Jobot",
+                "job_count": 2
+            },
+            {
+                "company_name": "Actalent",
+                "job_count": 2
+            },
+            {
+                "company_name": "Powell Industries",
+                "job_count": 1
+            }
+        ],
+        "top_skills": [
+            {
+                "skill": "Machine Learning",
+                "job_count": 6,
+                "percentage": 12.5
+            },
+            {
+                "skill": "Linux",
+                "job_count": 3,
+                "percentage": 6.25
+            },
+            {
+                "skill": "C++",
+                "job_count": 3,
+                "percentage": 6.25
+            },
+            {
+                "skill": "Java",
+                "job_count": 2,
+                "percentage": 4.17
+            },
+            {
+                "skill": "JavaScript",
+                "job_count": 1,
+                "percentage": 2.08
+            },
+            {
+                "skill": "React",
+                "job_count": 1,
+                "percentage": 2.08
+            },
+            {
+                "skill": "Git",
+                "job_count": 1,
+                "percentage": 2.08
+            },
+            {
+                "skill": "Spring Boot",
+                "job_count": 1,
+                "percentage": 2.08
+            },
+            {
+                "skill": "AWS",
+                "job_count": 1,
+                "percentage": 2.08
+            }
+        ],
+        "hiring_outlook": "The search returned 48 job postings for software engineer in Texas, USA. The observed sample demand is High. This result is based only on retrieved postings and should not be treated as a complete measure of the overall job market.",
+        "data_limitations": [
+            "No employer-disclosed salary information was available.",
+            "Salary statistics exclude missing and Adzuna-predicted salary records. Only employer-disclosed salaries are used.",
+            "Experience level and work mode are collected as user inputs but are not currently used to filter job postings."
+        ]
+    }
+}

@@ -1,0 +1,114 @@
+{
+    "report_title": "Data Analyst Market Report - Bangalore, Karnataka, India",
+    "analysis": {
+        "role": "Data Analyst",
+        "location": "Bangalore, Karnataka, India",
+        "total_relevant_jobs": 44,
+        "demand_level": "High",
+        "salary_insights": {
+            "currency": "INR",
+            "minimum_salary": null,
+            "median_salary": null,
+            "maximum_salary": null,
+            "percentile_25": null,
+            "percentile_75": null,
+            "salary_disclosed_jobs": 0,
+            "salary_disclosure_percentage": 0.0
+        },
+        "top_employers": [
+            {
+                "company_name": "Rentomojo",
+                "job_count": 1
+            },
+            {
+                "company_name": "GreedyGame",
+                "job_count": 1
+            },
+            {
+                "company_name": "Eurofins GSC IT DC",
+                "job_count": 1
+            },
+            {
+                "company_name": "Smiths Detection",
+                "job_count": 1
+            },
+            {
+                "company_name": "Amicus Therapeutics",
+                "job_count": 1
+            },
+            {
+                "company_name": "Amicus India",
+                "job_count": 1
+            },
+            {
+                "company_name": "Namaste Credit",
+                "job_count": 1
+            },
+            {
+                "company_name": "India’s first online school",
+                "job_count": 1
+            },
+            {
+                "company_name": "Multi Recruit",
+                "job_count": 1
+            },
+            {
+                "company_name": "ascendion",
+                "job_count": 1
+            }
+        ],
+        "top_skills": [
+            {
+                "skill": "SQL",
+                "job_count": 13,
+                "percentage": 29.55
+            },
+            {
+                "skill": "Python",
+                "job_count": 8,
+                "percentage": 18.18
+            },
+            {
+                "skill": "Data Analysis",
+                "job_count": 5,
+                "percentage": 11.36
+            },
+            {
+                "skill": "Excel",
+                "job_count": 4,
+                "percentage": 9.09
+            },
+            {
+                "skill": "Power BI",
+                "job_count": 2,
+                "percentage": 4.55
+            },
+            {
+                "skill": "Pandas",
+                "job_count": 2,
+                "percentage": 4.55
+            },
+            {
+                "skill": "NumPy",
+                "job_count": 2,
+                "percentage": 4.55
+            },
+            {
+                "skill": "Machine Learning",
+                "job_count": 1,
+                "percentage": 2.27
+            },
+            {
+                "skill": "Tableau",
+                "job_count": 1,
+                "percentage": 2.27
+            }
+        ],
+        "hiring_outlook": "The search returned 44 job postings for Data Analyst in Bangalore, Karnataka, India. The observed sample demand is High. This result is based only on retrieved postings and should not be treated as a complete measure of the overall job market.",
+        "data_limitations": [
+            "No employer-disclosed salary information was available.",
+            "Salary statistics exclude missing and Adzuna-predicted salary records. Only employer-disclosed salaries are used.",
+            "Experience level and work mode are collected as user inputs but are not currently used to filter job postings."
+        ]
+    }
+}
